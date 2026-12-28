@@ -29,25 +29,25 @@ always #5 clk = ~clk;
 initial begin
 //initalization
     rst =0;
-    wrt_en = 0;
+    wr_en = 0;
     rd_a_addr =0;
     rd_b_addr = 0;
-    wrt =0;
-    wrt_addr =0;
+    wr =0;
+    wr_addr =0;
 //rst enabble =0
 rst =1;
 @(posedge clk);
 #1;
 @(negedge clk);
 rst =0;
-wrt_en = 1;
-wrt_addr = 3'd2;
-wrt = 8'hA5;
+wr_en = 1;
+wr_addr = 3'd2;
+wr = 8'hA5;
 
 @(negedge clk);
-wrt_en = 0;
-wrt_addr = 3'd2;
-wrt = 8'hFF;
+wr_en = 0;
+wr_addr = 3'd2;
+wr = 8'hFF;
 
 @(posedge clk);
 #1;
@@ -73,9 +73,9 @@ else
 
 //testing independent reading
 @(negedge clk);
-wrt_en = 1;
-wrt_addr = 3'd4;
-wrt = 8'hFF;
+wr_en = 1;
+wr_addr = 3'd4;
+wr = 8'hFF;
 
 @(posedge clk);
 #1;
@@ -87,8 +87,8 @@ else
     $display("Different READ  test passed");
 //over writing test 
 @(negedge clk);
-wrt_addr = 3'd4;
-wrt = 8'h31;
+wr_addr = 3'd4;
+wr = 8'h31;
 @(posedge clk);
 #1;
 rd_b_addr = 3'd4;
@@ -99,10 +99,10 @@ else
     $display("OVERWRITNG test passed");
 //reset and enable priority
 @(negedge clk);
-wrt_en =1;
+wr_en =1;
 rst =1;
-wrt_addr = 3'd5;
-wrt = 8'hCF;
+wr_addr = 3'd5;
+wr = 8'hCF;
 
 @(posedge clk);
 #1;
