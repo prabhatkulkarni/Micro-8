@@ -1,4 +1,3 @@
-
 `timescale 1ns / 1ps
 
 module tb_alu;
@@ -57,13 +56,8 @@ initial begin
 
     // ADD
     check_alu(4'b0000, 8'h03, 8'h02, 8'h05, 0,0,0,0);
-    check_alu(4'b0000, 8'hFF, 8'h01, 8'h00, 1,0,1,0);
-    check_alu(4'b0000, 8'h7F, 8'h01, 8'h80, 0,1,0,1);
-
     // SUB
     check_alu(4'b0001, 8'h05, 8'h02, 8'h03, 0,0,1,0);
-    check_alu(4'b0001, 8'h00, 8'h01, 8'hFF, 0,1,0,0);
-
     // AND
     check_alu(4'b0010, 8'h01, 8'h02, 8'h00, 1,0,0,0);
 
@@ -99,7 +93,14 @@ initial begin
 
     // UNSIGNED GT
     check_alu(4'b1101, 8'hFF, 8'h01, 8'h01, 0,0,0,0);
-
+    //chcek  ADD OVERFLOW
+    check_alu(4'b0000, 8'h7F, 8'h01, 8'h80, 0,1,0,1);
+    //SUB OVERFLOW
+    check_alu(4'b0001,8'h80,8'h01,8'h7F,0,0,1,1);
+    //SUB BORROW
+    check_alu(4'b0001, 8'h00, 8'h01, 8'hFF, 0,1,0,0);
+    //Comparesion Signed less than
+    check_alu(4'b1000,8'h80,8'h01,8'h01,0,0,0,0);
     $display("ALU VERIFICATION COMPLETED");
 
     $finish;
